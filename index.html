@@ -29,7 +29,7 @@ select{font:inherit;padding:6px;border-radius:8px}[hidden]{display:none!importan
 .top{display:flex;justify-content:flex-end;gap:8px;padding:0 10px}.top button,.top .file{padding:6px 12px;font-size:.9rem}
 body{background-image:radial-gradient(circle,rgba(255,255,255,.2) 2.5px,transparent 3.2px),radial-gradient(circle,rgba(255,255,255,.2) 2.5px,transparent 3.2px);background-size:24px 24px;background-position:0 0,12px 12px}
 h1{font-size:clamp(1.8rem,9vw,2.8rem);font-weight:700;color:var(--hot-title);-webkit-text-stroke:8px #fff;paint-order:stroke fill;margin:18px 8px 0}
-#hist{position:absolute;left:50%;top:2px;transform:translateX(-50%);display:flex;gap:14px;z-index:2}#hist button{width:42px;height:42px;padding:0;font-size:1.4rem;opacity:.9}
+#hist{position:absolute;left:50%;top:2px;transform:translateX(-50%);display:flex;gap:14px;z-index:2}#hist button{width:42px;height:42px;padding:0;font-size:1.4rem;opacity:.9}#hist #dice{display:flex;align-items:center;justify-content:center}
 .slots{display:flex;flex-direction:column;gap:6px;padding:4px 12px}.slot{display:flex;gap:8px;align-items:center;justify-content:center}.slot b{display:inline-block;background:#fff;color:var(--hot-ink);border-radius:999px;padding:3px 10px;margin-right:4px;font-size:1.05rem}.slot span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot .file,.slot button{padding:7px 12px;font-size:.9rem;white-space:nowrap}
 .arr{position:absolute;z-index:2;width:28px;height:44px;padding:0;font-size:1.8rem;line-height:1;opacity:.92;box-shadow:0 1px 4px rgba(0,0,0,.25)}select{max-width:6.5em}
 #waxgo{align-self:center;margin-bottom:6px;background:#fff3c4}#wax{position:fixed;inset:0;z-index:20;background-color:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}#wax canvas{flex:1;min-height:0;width:100%;touch-action:none}#wax h1{font-size:clamp(1.5rem,7vw,2.2rem)}
@@ -63,6 +63,25 @@ h1,.cta,.slot b,#wax h1{font-family:var(--af);font-weight:400!important}
 .cpick{display:flex;align-items:center}.top>.cpick i,.cpick i{display:block;width:18px;height:18px;margin:0 3px;border-radius:50%;background:conic-gradient(#ff5c5c,#ffd93d,#6bd66b,#4dd2ff,#6b7bff,#e06bff,#ff5c5c);border:2px solid #fff;box-shadow:0 0 0 3px var(--sw),0 0 0 4px rgba(0,0,0,.3)}
 .slot .wheel{border-width:2px;box-shadow:0 0 0 3px var(--sw,#fff),0 0 0 4px rgba(0,0,0,.3)}.slot .wl{font-size:.64rem;line-height:1.15;white-space:nowrap}
 @media (max-width:420px){.slots{padding:4px 4px}.slot{gap:4px}.slot .wheel{width:26px;height:26px;margin-left:2px}.slot button:not(.wheel),.slot .file{padding:6px 6px!important;font-size:.8rem!important}.slot b{padding:3px 5px!important;font-size:.88rem!important;margin-right:1px!important}.slot .wl{font-size:.58rem}.slot span{white-space:nowrap}.top{flex-wrap:nowrap}.top #snd{padding:4px 5px}.top>.cpick{padding:4px 3px}.top>.file{padding:4px 4px}.top select#pat{max-width:4.5em}.top>.cpick i{margin:0 2px}.cpick i{width:15px;height:15px}}
+#pick{background:transparent}#pick>div{box-shadow:0 -4px 30px rgba(0,0,0,.42),0 0 0 1px rgba(0,0,0,.06)}
+.wheelrow{display:flex;align-items:center;justify-content:center;gap:12px;align-self:stretch}.wheelrow canvas{min-width:0;flex:0 1 auto}
+#eye{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:16px;font-size:.72rem;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+#drop{position:fixed;inset:0;z-index:50;touch-action:none;cursor:crosshair}
+#drop .tipline{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;display:flex;gap:10px;align-items:center;background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 3px 16px rgba(0,0,0,.35)}#drop .tipline button{padding:5px 12px}
+#drop>i{position:absolute;width:54px;height:54px;margin:-84px 0 0 -27px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none}
+.cpick i{background-color:var(--bg)}#patbtn i{box-shadow:0 0 0 1px rgba(0,0,0,.35);background-color:var(--bg);width:22px;height:22px}
+#patpick{position:fixed;inset:0;z-index:40;background:rgba(20,30,40,.5);display:flex;align-items:center;justify-content:center}
+#patpick>div{background:var(--bg);color:var(--ink);border-radius:20px;padding:16px;margin:16px;width:min(100% - 32px,360px);max-height:86%;overflow:auto;display:flex;flex-direction:column;gap:12px;align-items:center}
+#patpick b{font-family:var(--af);font-weight:400;font-size:1.25rem}
+#patpick .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-self:stretch}#patpick .grid button{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;padding:8px 4px;border:3px solid transparent}
+#patpick .grid button[aria-pressed=true]{border-color:var(--hot)}
+#patpick .grid i{display:block;width:100%;height:58px;border-radius:10px;background-color:var(--bg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+#patpick .photo{display:flex;gap:8px;align-items:center;position:relative}
+.slot{position:relative}
+.slot #tipp{position:absolute;z-index:6;white-space:nowrap;padding:5px 12px;font-size:.8rem!important;background:#fff;color:#5a2a00;border:2px solid #ffd93d;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2);animation:nudge 1.2s ease-in-out infinite}
+#tipp::after{content:'';position:absolute;left:calc(var(--ax,50%) - 7px);bottom:-7px;width:9px;height:9px;background:#fff;border:solid #ffd93d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#tipp{animation:none!important}}
+#patpick .grid i,#patbtn i{background-color:color-mix(in srgb,var(--bg) 70%,#3f6f68)}
 /* PC처럼 넓은 화면: 가운데 게임창 + 여백 (body에 transform을 줘서 팝업·왁뿌 화면도 창 안에 표시) */
 @media (min-width:860px) and (min-height:560px){
 html{background:color-mix(in srgb,var(--bg) 80%,#4b6068)}
@@ -695,7 +714,7 @@ let downloads=null;window.claude?.use?.('downloads').then(x=>downloads=x);
 if(!window.claude)downloads={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(data);l.download=filename;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),4000)}};
 function save(R,d){
   const m=R.w*.12,c=document.createElement('canvas');c.width=(R.w+m*2)*d;c.height=(R.h+m*2)*d;
-  const g=c.getContext('2d');g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(0,0,c.width,c.height);if(tileC){g.save();g.scale(d/2,d/2);g.fillStyle=g.createPattern(tileC,'repeat');g.fillRect(0,0,c.width*2/d,c.height*2/d);g.restore()}
+  const g=c.getContext('2d');const cr=cv.getBoundingClientRect();paintBg(g,cr.left+R.x-m,cr.top+R.y-m,d,c.width,c.height);
   for(const l of [bk,cv,fr])g.drawImage(l,(R.x-m)*d,(R.y-m)*d,c.width,c.height,0,0,c.width,c.height);
   c.toBlob(async blob=>{
     if(!downloads){msg.textContent='여기서는 저장할 수 없어요. 화면을 캡처해 주세요';return}
@@ -880,7 +899,7 @@ $('save').onclick=()=>saving=true;
 $('bgc').oninput=e=>{const h=e.target.value,n=parseInt(h.slice(1),16),dark=(n>>16)*.3+(n>>8&255)*.6+(n&255)*.1<128,st=document.documentElement.style;
   st.setProperty('--bg',h);st.setProperty('--ink',dark?'#f2fbf9':'#193b45');st.setProperty('--btn',dark?'rgba(255,255,255,.18)':'#fff')};
 const top2=document.createElement('div');top2.className='top';
-const info=document.createElement('div');info.id='info';info.hidden=true;info.innerHTML='<div><b>게임 정보</b><p>셍누가 클로드로 만들었어요<br>왁스를 제외한 소리는 직접 녹음했어요<br>버전- 1.0.1</p><button class="cta">닫기</button></div>';document.body.append(info);
+const info=document.createElement('div');info.id='info';info.hidden=true;info.innerHTML='<div><b>게임 정보</b><p>셍누가 클로드로 만들었어요<br>왁스를 제외한 소리는 직접 녹음했어요<br>버전- 1.0.2</p><button class="cta">닫기</button></div>';document.body.append(info);
 const infoBtn=document.createElement('button');infoBtn.id='infobtn';infoBtn.textContent='i';infoBtn.setAttribute('aria-label','게임 정보');infoBtn.setAttribute('aria-expanded','false');
 const showInfo=v=>{info.hidden=!v;infoBtn.setAttribute('aria-expanded',v)};infoBtn.onclick=()=>showInfo(info.hidden);info.onclick=e=>{if(e.target===info||e.target.tagName==='BUTTON')showInfo(false)};top2.append($('snd'),$('bgc').parentElement);document.querySelector('h1').before(top2);
 const done=[],undone=[];
@@ -895,7 +914,7 @@ pat.innerHTML='패턴 <select id="pat"><option value="dot">도트</option><optio
 top2.prepend(pat);pat.after($('bgc').parentElement);top2.prepend(infoBtn);
 const HELP={
   main:['메인 화면',['말랑이를 잡아당기면 늘어나고, 놓으면 돌아와요','많이 당긴 채로 있으면 그쪽으로 천천히 옮겨 가요','빈 곳을 쓸면 입체로 돌아가요','두 손가락을 벌리고 좁히면 크기가 바뀌어요 (PC는 스크롤)','이미지·삭제하기로 말랑이를 바꿔요','삭제하기 옆 색상휠로 옆면·뒷면 색을 골라요','동글/원본 모양 버튼으로 테두리 모양을 바꿔요','맨 위에서 배경패턴·배경색·소리를 바꿔요','봉지에 넣으러 가기 또는 왁뿌말랑이 만들기를 눌러요']],
-  s1:['1단계 · 비즈와 파츠 담기',['모양 그릇을 누르면 색 그릇이 열려요 (✕로 닫기)','색 그릇을 위로 끌어 봉지에 놓으면 담겨요','아랫줄 반짝이 그릇도 위로 끌어 담아요','그릇 줄은 ‹ › 버튼이나 옆으로 쓸어 넘겨요','봉지 안을 문지르면 파츠가 움직여요','파츠에 스크롤하거나 두 손가락을 벌리고 좁히면 크기가 바뀌어요','파츠를 꾹 누른 뒤 봉지 밖으로 끌어 놓으면 지워져요','위쪽 화살표로 되돌리기·다시 하기','이미지 파츠 넣기로 내 그림을 파츠로 만들어요','담기는 최대 15번이에요']],
+  s1:['1단계 · 비즈와 파츠 담기',['모양 그릇을 누르면 색 그릇이 열려요 (✕로 닫기)','색 그릇을 위로 끌어 봉지에 놓으면 담겨요','아랫줄 반짝이 그릇도 위로 끌어 담아요','그릇 줄은 ‹ › 버튼이나 옆으로 쓸어 넘겨요','화살표 옆 주사위를 누르면 비즈·파츠·글리터가 랜덤으로 담겨요','봉지 안을 문지르면 파츠가 움직여요','파츠에 스크롤하거나 두 손가락을 벌리고 좁히면 크기가 바뀌어요','파츠를 꾹 누른 뒤 봉지 밖으로 끌어 놓으면 지워져요','위쪽 화살표로 되돌리기·다시 하기','이미지 파츠 넣기로 내 그림을 파츠로 만들어요','담기는 최대 15번이에요']],
   s2:['2단계 · 말랑이 놓기',['말랑이를 끌어 원하는 곳에 놓아요','말랑이나 파츠에 스크롤하거나 두 손가락을 벌리고 좁히면 크기가 바뀌어요','이전·다음 단계 버튼으로 오가요']],
   s3:['3단계 · 봉지 꾸미기',['스티치(지그재그·점선·X자·하트·공그르기), 테두리 모양, 실 색을 골라요','말랑이나 파츠는 스크롤·두 손가락으로 크기를 바꿀 수 있어요','다 고르면 완성을 눌러요']],
   s4:['완성! 봉지 말랑이',['봉지를 꾹 누르고 당기면 안의 것들이 함께 눌려요','봉지 바깥을 쓸면 돌아가요','두 손가락·스크롤로 말랑이와 파츠 크기를 바꿔요','사진 저장, 꺼내기(처음으로), 이전']],
@@ -921,7 +940,7 @@ const mkPick=(id,name,v)=>{const b=document.createElement('button');b.id=id;b.cl
 const bgBtn=mkPick('bgbtn','배경색','--bg'),accBtn=mkPick('accbtn','강조색','--hot');
 const bgWrap=$('bgc').parentElement;bgWrap.after(bgBtn,accBtn);bgWrap.hidden=true;
 let bgC=null;
-const setBg=c=>{bgC=c;if(c){$('bgc').value='#'+c.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');$('bgc').oninput({target:$('bgc')})}
+const setBg=c=>{bgC=c;if(c){if(bgImg)setPattern('none');$('bgc').value='#'+c.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');$('bgc').oninput({target:$('bgc')})}
   else{for(const n of['--bg','--ink','--btn'])document.documentElement.style.removeProperty(n);$('bgc').value='#cfeee6'}wake()};
 bgBtn.onclick=()=>{const hx=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),c=bgC||[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16)/255),v=Math.max(...c),d=v-Math.min(...c),[r,g,b]=c,h=!d?0:v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;
   pm={get tint(){return bgC},set tint(t){setBg(t)}};hs=[h/6,v?d/v:0];pval.value=Math.max(.15,v);pick_.querySelector('b').textContent='배경색 바꾸기';pick_.hidden=false;paintWheel()};
@@ -975,7 +994,8 @@ function fxFrame(now){
   if(bits.length)requestAnimationFrame(fxFrame);else fxOn=false;
 }
 let tileC=null;
-function setPattern(type){
+let bgImg=null,patType='dot';
+function patTile(type){
   const n={dot:24,wave:36,note:26,line:14,paw:64}[type]||24,c=document.createElement('canvas');c.width=c.height=n*2;const g=c.getContext('2d');g.scale(2,2);
   g.fillStyle='rgba(255,255,255,.2)';g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.lineCap='round';
   const dot=(x,y,rx,ry=rx)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()};
@@ -984,7 +1004,26 @@ function setPattern(type){
   else if(type==='line'){g.lineWidth=1.5;g.beginPath();for(const o of[-14,0,14]){g.moveTo(o,14);g.lineTo(o+14,0)}g.stroke()}
   else if(type==='paw'){for(const [x,y] of[[16,18],[48,50]]){dot(x,y+3,7,6);dot(x-8,y-4,3);dot(x-3,y-8.5,3);dot(x+3,y-8.5,3);dot(x+8,y-4,3)}}
   else{dot(6,6,2.8);dot(18,18,2.8)}
-  tileC=type==='none'?null:c;document.body.style.backgroundImage=type==='none'?'none':'url('+c.toDataURL()+')';document.body.style.backgroundSize=n+'px '+n+'px';document.body.style.backgroundPosition='0 0';
+  return{c,n};
+}
+function setPattern(type){
+  const{c,n}=patTile(type),st=document.body.style;patType=type;bgImg=null;
+  tileC=type==='none'?null:c;st.backgroundImage=type==='none'?'none':'url('+c.toDataURL()+')';st.backgroundSize=n+'px '+n+'px';st.backgroundPosition='0 0';st.backgroundRepeat='repeat';
+  window.patReady&&showPat();
+}
+function setPhoto(c){
+  const st=document.body.style;bgImg=c;tileC=null;patType='photo';
+  st.backgroundImage='url('+c.toDataURL('image/jpeg',.85)+')';st.backgroundSize='cover';st.backgroundPosition='center';st.backgroundRepeat='no-repeat';
+  window.patReady&&showPat();
+}
+// X,Y: 화면에서의 위치(px). 그 자리의 배경을 g에 그림
+function paintBg(g,X,Y,d,w,h){
+  g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(0,0,w,h);
+  const r=document.body.getBoundingClientRect();
+  if(bgImg){const k=Math.max(r.width/bgImg.width,r.height/bgImg.height),iw=bgImg.width*k,ih=bgImg.height*k;
+    g.drawImage(bgImg,(r.left+(r.width-iw)/2-X)*d,(r.top+(r.height-ih)/2-Y)*d,iw*d,ih*d)}
+  else if(tileC){g.save();g.translate((r.left-X)*d,(r.top-Y)*d);g.scale(d/2,d/2);g.fillStyle=g.createPattern(tileC,'repeat');
+    g.fillRect((X-r.left)*2,(Y-r.top)*2,w*2/d,h*2/d);g.restore()}
 }
 $('pat').onchange=e=>setPattern(e.target.value);setPattern('dot');
 // ---- 왁뿌말랑이
@@ -1059,7 +1098,7 @@ function openWax(){
   const ms=list.map(sprite);
   waxCol=WAXW;
   X={dye:DYES.map(()=>0),drops:[],s:1,t:0,melt:0,ang:null,spin:0,ptr:null,drag:null,ms:ms.map(sp=>({sp,coats:0,cool:0,stir:0,where:'rack',x:0,y:0,shards:null})),bits:[],stick:null,hold:null,left:30,press:0,last:0};
-  ov.hidden=false;paused=true;ov.style.backgroundImage=document.body.style.backgroundImage;ov.style.backgroundSize=document.body.style.backgroundSize;
+  ov.hidden=false;paused=true;ov.style.backgroundImage=document.body.style.backgroundImage;ov.style.backgroundSize=document.body.style.backgroundSize;ov.style.backgroundPosition=document.body.style.backgroundPosition;ov.style.backgroundRepeat=document.body.style.backgroundRepeat;
   stageWax(1);requestAnimationFrame(tickWax);
 }
 const TXT={1:['1단계 · 왁스 녹이기','국자로 저으면 더 빨리 녹아요. 스포이드를 누르면 색이 들어가요'],2:['2단계 · 왁스 묻히기','말랑이를 냄비로 끌어 돌리고, 망에 올려 식혀요 (3번)'],3:['왁뿌 말랑이 만들기 성공!','말랑이를 눌러 왁스를 부숴 보세요'],4:['실패','왁뿌 말랑이가 망했습니다⋯']};
@@ -1274,13 +1313,96 @@ waxBtn.onclick=openWax;wexit.onclick=closeWax;wagain.onclick=openWax;
 wclear.onclick=()=>{if(X){X.dye.fill(0);setDye()}};wnext.onclick=()=>{if(X&&X.s===1)stageWax(2)};
 wsave.onclick=()=>{
   if(!X)return;const c=document.createElement('canvas');c.width=wc.width;c.height=wc.height;const g=c.getContext('2d'),d=wc.width/WW;
-  g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(0,0,c.width,c.height);
-  if(tileC){g.save();g.scale(d/2,d/2);g.fillStyle=g.createPattern(tileC,'repeat');g.fillRect(0,0,c.width*2/d,c.height*2/d);g.restore()}
+  const wr=wc.getBoundingClientRect();paintBg(g,wr.left,wr.top,d,c.width,c.height);
   g.drawImage(wc,0,0);
   c.toBlob(async blob=>{if(!downloads){wp_.textContent='여기서는 저장할 수 없어요. 화면을 캡처해 주세요';return}
     try{await downloads.save({filename:'wax-mallang.png',data:blob});wp_.textContent='사진을 저장했어요'}catch(e){wp_.textContent='저장이 취소됐거나 실패했어요'}});
 };
 for(const e of['contextmenu','copy','cut','paste','selectstart','dragstart'])document.addEventListener(e,ev=>ev.preventDefault(),true);
+// ---- 배경 패턴 고르기 창
+const PATS={dot:'도트',wave:'물결',note:'노트',line:'줄무늬',paw:'발바닥',none:'없음'};
+const patWrap=$('pat').parentElement,patBtn=document.createElement('button');patBtn.id='patbtn';patBtn.className='cpick';patBtn.innerHTML='패턴<i aria-hidden="true"></i>';patBtn.setAttribute('aria-label','배경패턴 바꾸기');
+patWrap.after(patBtn);patWrap.hidden=true;
+const thumb=k=>{if(k==='none')return'none';const{c}=patTile(k);return'url('+c.toDataURL()+')'};
+const patPick=document.createElement('div');patPick.id='patpick';patPick.hidden=true;
+patPick.innerHTML='<div><b>배경패턴 고르기</b><div class="grid">'+Object.keys(PATS).map(k=>'<button data-pat="'+k+'"><i></i>'+PATS[k]+'</button>').join('')+'</div>'+
+  '<label class="file photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>내 이미지 넣기<input type="file" accept="image/*"></label><button>닫기</button></div>';
+document.body.append(patPick);
+for(const b of patPick.querySelectorAll('[data-pat]')){const k=b.dataset.pat,i=b.firstChild;i.style.backgroundImage=thumb(k);const n=patTile(k).n;i.style.backgroundSize=n+'px '+n+'px'}
+function showPat(){const i=patBtn.querySelector('i'),st=document.body.style;
+  i.style.backgroundImage=st.backgroundImage;i.style.backgroundSize=bgImg?'cover':st.backgroundSize;i.style.backgroundPosition='center';
+  for(const b of patPick.querySelectorAll('[data-pat]'))b.setAttribute('aria-pressed',b.dataset.pat===patType);
+}
+patBtn.onclick=()=>{showPat();patPick.hidden=false};
+patPick.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.pat){setPattern(b.dataset.pat);patPick.hidden=true;wake()}else if(b||e.target===patPick)patPick.hidden=true};
+patPick.querySelector('input').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),n=new Image();
+  n.onload=()=>{const k=Math.min(1,1600/Math.max(n.width,n.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(n.width*k));c.height=Math.max(1,Math.round(n.height*k));
+    c.getContext('2d').drawImage(n,0,0,c.width,c.height);URL.revokeObjectURL(url);setPhoto(c);patPick.hidden=true;wake()};
+  n.onerror=()=>{URL.revokeObjectURL(url);msg.textContent='이 파일은 열 수 없어요';patPick.hidden=true};n.src=url;e.target.value=''};
+var patReady=true;showPat();
+
+// ---- 스포이드: 화면에서 색 찍어오기
+const eye=document.createElement('button');eye.id='eye';eye.setAttribute('aria-label','스포이드로 화면에서 색 찍기');
+eye.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4 4M15.5 3.5a2.8 2.8 0 0 1 5 5L17 12l-5-5zM13 8l-8 8-1 4 4-1 8-8"/></svg><span>스포이드</span>';
+const wheelRow=document.createElement('div');wheelRow.className='wheelrow';pw.before(wheelRow);wheelRow.append(pw,eye);
+const drop=document.createElement('div');drop.id='drop';drop.hidden=true;drop.innerHTML='<div class="tipline">가져올 색을 눌러요<button>취소</button></div><i hidden></i>';document.body.append(drop);
+const loupe=drop.querySelector('i'),probe=document.createElement('canvas');probe.width=probe.height=1;
+function renderNow(){
+  if(!gl)return;gl.viewport(0,0,cv.width,cv.height);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(uR,W,H);
+  if(stage!==1)for(const m of shown()){use(m);drawOne()}
+  use(list[0]||dummy);overlay(performance.now());
+}
+function sample(x,y){
+  const g=probe.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,1,1);paintBg(g,x,y,1,1,1);
+  drop.style.visibility='hidden';const el=document.elementFromPoint(x,y);drop.style.visibility='';
+  const r=cv.getBoundingClientRect();
+  if(el&&el.tagName==='CANVAS'&&x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom){renderNow();
+    for(const l of[bk,cv,fr]){const d=l.width/r.width;if(l.width)g.drawImage(l,Math.floor((x-r.left)*d),Math.floor((y-r.top)*d),1,1,0,0,1,1)}}
+  else for(let q=el;q&&q!==document.body&&q!==document.documentElement;q=q.parentElement){
+    const c=q.tagName==='H1'?getComputedStyle(q).color:getComputedStyle(q).backgroundColor;
+    if(c&&c!=='transparent'&&!/, 0\)$/.test(c)){g.fillStyle=c;g.fillRect(0,0,1,1);break}}
+  return[...g.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255);
+}
+let picked=null;
+const endDrop=()=>{drop.hidden=true;loupe.hidden=true;picked=null;pick_.hidden=false;paintWheel()};
+function look(e){
+  picked=sample(e.clientX,e.clientY);const r=drop.getBoundingClientRect();
+  loupe.hidden=false;loupe.style.left=(e.clientX-r.left)+'px';loupe.style.top=(e.clientY-r.top)+'px';loupe.style.background='rgb('+picked.map(v=>Math.round(v*255))+')';
+}
+eye.onclick=()=>{pick_.hidden=true;drop.hidden=false};
+drop.querySelector('button').onclick=endDrop;
+drop.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;drop.setPointerCapture(e.pointerId);look(e)};
+drop.onpointermove=e=>{if(picked&&e.buttons)look(e)};
+drop.onpointerup=()=>{if(!picked)return;const c=picked,v=Math.max(...c),d=v-Math.min(...c),[r,g,b]=c,h=!d?0:v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;
+  hs=[h/6,v?d/v:0];pval.value=Math.max(.15,v);pm.tint=c;swatches();wake();endDrop()};
+
+// ---- 메인 화면 말풍선: 내 사진 넣기 안내
+const tipP=document.createElement('button');tipP.id='tipp';tipP.textContent='내 사진으로 말랑이를 만들어요!';
+let photoTipDone=false;
+const photoRow=slots.querySelector('.slot'),photoBtn=photoRow.querySelector('.file');photoRow.append(tipP);
+function placeTip(){if(tipP.hidden||!photoBtn.offsetWidth)return;const c=photoBtn.offsetLeft+photoBtn.offsetWidth/2,half=tipP.offsetWidth/2,w=photoRow.offsetWidth,x=Math.max(half+2,Math.min(w-half-2,c));
+  tipP.style.left=(x-half)+'px';tipP.style.top=(photoBtn.offsetTop-tipP.offsetHeight-9)+'px';tipP.style.setProperty('--ax',(c-x+half)+'px')}
+const endPhotoTip=()=>{photoTipDone=true;tipP.hidden=true};
+tipP.onclick=endPhotoTip;slots.addEventListener('click',e=>{if(e.target.closest('.file'))endPhotoTip()});
+new ResizeObserver(placeTip).observe(photoRow);document.fonts&&document.fonts.ready.then(placeTip);
+
+// ---- 주사위: 비즈·파츠·글리터를 랜덤으로 한 번씩 담기
+const dice=document.createElement('button');dice.id='dice';dice.setAttribute('aria-label','랜덤으로 담기');dice.title='랜덤으로 담기';
+dice.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><g fill="currentColor" stroke="none"><circle cx="8.4" cy="8.4" r="1.7"/><circle cx="15.6" cy="8.4" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="8.4" cy="15.6" r="1.7"/><circle cx="15.6" cy="15.6" r="1.7"/></g></svg>';
+hist.append(dice);
+dice.onclick=()=>{
+  if(sc.bead+sc.part>=15){msg.textContent='파츠는 최대 15번까지 담을 수 있어요';return}
+  const R=bagR(),kinds=[],H_=R.h/R.w;
+  for(const ks of[[0,6,7],[1,2,3,4,5,8,11,12],[9]]){
+    if(sc.bead+sc.part>=15)break;
+    const k=one(ks),f=k===9?20+(Math.random()*7|0):one([...COLORS,6]),n=k===0?8:k===6||k===7?20:k===9?15:3,sid=++serial,made=[];
+    for(let i=0;i<n;i++)made.push(newPart({sid,k,f,g:Math.random()*6|0,t:n===3?i:Math.random()*3|0,x:.18+Math.random()*.64,y:H_*(.14+Math.random()*.72)}));
+    made.forEach(p=>fit(p,R));items.push(...made);record(made,isBead(k)?'bead':'part');kinds.push(k);
+  }
+  itemSound(kinds,0);wake();
+};
+
 go(0);
 </script>
 </body>
