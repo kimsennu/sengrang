@@ -28,7 +28,7 @@ select{font:inherit;padding:6px;border-radius:8px}[hidden]{display:none!importan
 .cta{background:var(--hot);color:#2b0a14;font-size:1.25rem;padding:14px 30px;border:3px solid #fff;box-shadow:0 5px 0 #c2385e}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #c2385e}#prev.cta{background:#fff;color:#c2385e;border-color:var(--hot)}#start{margin-bottom:6px}
 .top{display:flex;justify-content:flex-end;gap:8px;padding:0 10px}.top button,.top .file{padding:6px 12px;font-size:.9rem}
 body{background-image:radial-gradient(circle,rgba(255,255,255,.2) 2.5px,transparent 3.2px),radial-gradient(circle,rgba(255,255,255,.2) 2.5px,transparent 3.2px);background-size:24px 24px;background-position:0 0,12px 12px}
-h1{font-size:clamp(1.8rem,9vw,2.8rem);font-weight:700;color:#ff4f81;-webkit-text-stroke:8px #fff;paint-order:stroke fill;margin:6px 8px 0}
+h1{font-size:clamp(1.8rem,9vw,2.8rem);font-weight:700;color:#ff4f81;-webkit-text-stroke:8px #fff;paint-order:stroke fill;margin:18px 8px 0}
 #hist{position:absolute;left:50%;top:2px;transform:translateX(-50%);display:flex;gap:14px;z-index:2}#hist button{width:42px;height:42px;padding:0;font-size:1.4rem;opacity:.9}
 .slots{display:flex;flex-direction:column;gap:6px;padding:4px 12px}.slot{display:flex;gap:8px;align-items:center;justify-content:center}.slot b{display:inline-block;background:#fff;color:#e0356a;border-radius:999px;padding:3px 10px;margin-right:4px;font-size:1.05rem}.slot span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot .file,.slot button{padding:7px 12px;font-size:.9rem;white-space:nowrap}
 .arr{position:absolute;z-index:2;width:28px;height:44px;padding:0;font-size:1.8rem;line-height:1;opacity:.92;box-shadow:0 1px 4px rgba(0,0,0,.25)}select{max-width:6.5em}
@@ -851,7 +851,7 @@ $('save').onclick=()=>saving=true;
 $('bgc').oninput=e=>{const h=e.target.value,n=parseInt(h.slice(1),16),dark=(n>>16)*.3+(n>>8&255)*.6+(n&255)*.1<128,st=document.documentElement.style;
   st.setProperty('--bg',h);st.setProperty('--ink',dark?'#f2fbf9':'#193b45');st.setProperty('--btn',dark?'rgba(255,255,255,.18)':'#fff')};
 const top2=document.createElement('div');top2.className='top';
-const info=document.createElement('div');info.id='info';info.hidden=true;info.innerHTML='<div><b>게임 정보</b><p>셍누가 클로드로 만들었어요<br>왁스를 제외한 소리는 직접 녹음했어요<br>버전- 0.1.0 베타</p><button class="cta">닫기</button></div>';document.body.append(info);
+const info=document.createElement('div');info.id='info';info.hidden=true;info.innerHTML='<div><b>게임 정보</b><p>셍누가 클로드로 만들었어요<br>왁스를 제외한 소리는 직접 녹음했어요<br>버전- 1.0.0</p><button class="cta">닫기</button></div>';document.body.append(info);
 const infoBtn=document.createElement('button');infoBtn.id='infobtn';infoBtn.textContent='i';infoBtn.setAttribute('aria-label','게임 정보');infoBtn.setAttribute('aria-expanded','false');
 const showInfo=v=>{info.hidden=!v;infoBtn.setAttribute('aria-expanded',v)};infoBtn.onclick=()=>showInfo(info.hidden);info.onclick=e=>{if(e.target===info||e.target.tagName==='BUTTON')showInfo(false)};top2.append($('snd'),$('bgc').parentElement);document.querySelector('h1').before(top2);
 const done=[],undone=[];
