@@ -299,7 +299,7 @@ function playPool(k,ok,vol=1){
   const s=a.createBufferSource();s.buffer=bufs[k][i];if(vol<1){const g=a.createGain();g.gain.value=vol;s.connect(g);g.connect(a.destination)}else s.connect(a.destination);s.start();
 }
 const bagSound=()=>playPool('bag'),mallSound=(i,vol)=>list[i]&&playPool('m'+(list[i].slot+1),null,vol);
-const isBead=k=>k===0||k===6||k===7;
+const isBead=k=>k===6||k===7;
 function itemSound(ks,speed){
   ks=ks.filter(k=>k!==9);
   const now=performance.now();
@@ -813,7 +813,7 @@ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{
   if(a.bowl&&a.row===0&&a.scoop==null&&!a.slide&&a.cell){sub=a.cell[0];scroll[2]=0;return}
   if(a.scoop==null)return;
   if(a.x>R.x-28&&a.x<R.x+R.w+28&&a.y>R.y-28&&a.y<Math.min(R.y+R.h+28,H-R.B)){
-    const k=a.scoop,n=k===0?8:k===6||k===7?20:k===9?15:3,sid=++serial,made=[];
+    const k=a.scoop,n=k===6||k===7?20:k===9?15:3,sid=++serial,made=[];
     for(let i=0;i<n;i++)made.push(newPart({sid,k,f:a.f,g:Math.random()*6|0,t:n===3?i:Math.random()*3|0,x:Math.max(.18,Math.min(.82,(a.x-R.x)/R.w+Math.random()*.3-.15)),y:(a.y-R.y)/R.w+Math.random()*.3-.15}));
     items.push(...made);record(made,isBead(k)?'bead':'part');itemSound([k],0);
   }
@@ -1409,9 +1409,9 @@ hist.append(dice);
 dice.onclick=()=>{
   if(sc.bead+sc.part>=15){msg.textContent='파츠는 최대 15번까지 담을 수 있어요';return}
   const R=bagR(),kinds=[],H_=R.h/R.w;
-  for(const ks of[[0,6,7],[1,2,3,4,5,8,11,12],[9]]){
+  for(const ks of[[6,7],[0,1,2,3,4,5,8,11,12],[9]]){
     if(sc.bead+sc.part>=15)break;
-    const k=one(ks),f=k===9?20+(Math.random()*7|0):one([...COLORS,6]),n=k===0?8:k===6||k===7?20:k===9?15:3,sid=++serial,made=[];
+    const k=one(ks),f=k===9?20+(Math.random()*7|0):one([...COLORS,6]),n=k===6||k===7?20:k===9?15:3,sid=++serial,made=[];
     for(let i=0;i<n;i++)made.push(newPart({sid,k,f,g:Math.random()*6|0,t:n===3?i:Math.random()*3|0,x:.18+Math.random()*.64,y:H_*(.14+Math.random()*.72)}));
     made.forEach(p=>fit(p,R));items.push(...made);record(made,isBead(k)?'bead':'part');kinds.push(k);
   }
