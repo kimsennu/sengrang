@@ -1428,6 +1428,13 @@ const markMat=()=>{for(const b of matPick.querySelectorAll('[data-mat]'))b.setAt
 matBtn.onclick=()=>{markMat();matPick.hidden=false};
 matPick.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mat){window.MAT=+b.dataset.mat;matPick.hidden=true;wake()}else if(b||e.target===matPick)matPick.hidden=true};
 
+// 손 뗀 신호를 놓친 터치가 남으면 다음 터치가 '두 손가락 확대'로 읽히므로, 첫 손가락이 닿을 때 정리
+document.addEventListener('pointerdown',e=>{
+  if(e.target!==cv||!e.isPrimary)return;
+  touches.clear();for(const a of act.values())clearTimeout(a.timer);act.clear();pinch=null;turn=null;
+  for(const m of list){use(m);pointers.clear()}use(list[0]||dummy);for(const q of sq.values())q.down=false;
+},true);
+
 go(0);
 </script>
 </body>
