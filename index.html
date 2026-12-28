@@ -1330,7 +1330,7 @@ patPick.innerHTML='<div><b>배경패턴 고르기</b><div class="grid">'+Object.
 document.body.append(patPick);
 for(const b of patPick.querySelectorAll('[data-pat]')){const k=b.dataset.pat,i=b.firstChild;i.style.backgroundImage=thumb(k);const n=patTile(k).n;i.style.backgroundSize=n+'px '+n+'px'}
 function showPat(){const i=patBtn.querySelector('i'),st=document.body.style;
-  i.style.backgroundImage=st.backgroundImage;i.style.backgroundSize=bgImg?'cover':st.backgroundSize;i.style.backgroundPosition='center';
+  i.style.backgroundImage=st.backgroundImage;i.style.backgroundSize=bgImg?'cover':patType==='none'?'auto':(patTile(patType).n*(patType==='paw'?.22:.36))+'px';i.style.backgroundPosition='center';
   for(const b of patPick.querySelectorAll('[data-pat]'))b.setAttribute('aria-pressed',b.dataset.pat===patType);
 }
 patBtn.onclick=()=>{showPat();patPick.hidden=false};
