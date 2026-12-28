@@ -128,7 +128,7 @@ let pointers=new Map(),list=[],cur=null,scl=1,sel=0;
 
 function layout(){
   const d=Math.min(devicePixelRatio||1,navigator.maxTouchPoints?1.5:2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;
-  const R=bagR();bw=stage?Math.min(R.w*.74,R.h*.55*aspect):Math.min(W*.82,H*.8*aspect);bw*=(stage&&bagKind==='heart'?.88:1)*([1,1,.72,.62][list.length]||1)*(stage?Math.min(scl,1.15):scl);bh=bw/aspect;S=Math.min(bw,bh);place();
+  const R=bagR();bw=stage?Math.min(R.w*.74,R.h*.55*aspect):Math.min(W*.82,H*.8*aspect);if(stage&&bagKind==='heart')bw=Math.min(bw,unitW(R)*.68);bw*=([1,1,.72,.62][list.length]||1)*(stage?Math.min(scl,1.15):scl);bh=bw/aspect;S=Math.min(bw,bh);place();
 }
 function place(){
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -422,7 +422,7 @@ const bagBig=()=>(stage&&SHAPES[bagKind].big)||1;
 // 곡선 봉지의 윤곽: 가로·세로 0~1 상자 안의 점들 (위 가운데에서 시계 방향)
 function outlineOf(kind){
   if(kind!=='heart')return Array.from({length:240},(_,i)=>{const t=i/240*6.2832;return[.5+.5*Math.sin(t),.5-.5*Math.cos(t)]});
-  const B=[[[.5,.17],[.57,.03],[.65,0],[.75,0]],[[.75,0],[.9,0],[1,.14],[1,.33]],[[1,.33],[1,.55],[.83,.72],[.68,.85]],[[.68,.85],[.59,.93],[.57,1],[.5,1]]],h=[];
+  const B=[[[.5,.13],[.545,.13],[.58,0],[.75,0]],[[.75,0],[.9,0],[1,.14],[1,.33]],[[1,.33],[1,.55],[.83,.72],[.68,.85]],[[.68,.85],[.6,.92],[.605,.99],[.5,1]]],h=[];
   for(const[a,b,c,d]of B)for(let i=0;i<30;i++){const t=i/30,u=1-t;h.push([0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k]))}
   return[...h,[.5,1],...h.slice(1).reverse().map(([x,y])=>[1-x,y])];
 }
@@ -453,6 +453,9 @@ function keepIn(x,y,m){
 }let bagKind='tall';
 const isCurve=()=>!!(stage&&SHAPES[bagKind].curve);
 function bagR(){const B=stage===1?Math.min(H*.34,W*.5):Math.min(H*.2,W*.24),ar=stage?SHAPES[bagKind].ar:4/3,h=Math.max(50,Math.min(H-B-8,W*.92*ar))*Math.min(.99,.86*bagBig()),w=h/ar;return{x:(W-w)/2,y:Math.max(4,(H-B-h)/2),w,h,B}}
+// 스티치·테두리·파츠의 크기 기준 폭: 키운 봉지(하트·타원)는 세로 봉지와 같게
+function unitW(R){return stage&&SHAPES[bagKind].big?Math.min(R.w,Math.max(50,Math.min(H-R.B-8,W*1.2267))*.645):R.w}
+function unitK(){const R=bagR();return unitW(R)/R.w}
 // 파츠를 봉지 안에 가둔다: 평면에서는 스티치 안쪽, 깊이에서는 봉지 두께 안쪽
 function fit(p,R){
   const ar=R.h/R.w,r=szOf(p)*RAD,m=Math.min(.075+r*.95,ar*.45,.45);let rho;
@@ -461,7 +464,7 @@ function fit(p,R){
   const lim=Math.max(0,.14*Math.sqrt(Math.max(0,rho))-r*.75);p.z=Math.max(-lim,Math.min(lim,p.z));
 }
 // 말랑이도 봉지 모양 안에
-function fitMall(){if(!isCurve())return;const ar=SHAPES[bagKind].ar,[x,y]=keepIn(mx,my*ar,.27);mx=x;my=y/ar}
+function fitMall(){if(!isCurve())return;const ar=SHAPES[bagKind].ar,[x,y]=keepIn(mx,my*ar,bagKind==='heart'?Math.min(.24,bw/bagR().w*.36):.27);mx=x;my=y/ar}
 const $=id=>document.getElementById(id);
 const wrap=document.createElement('div');wrap.id='wrap';cv.before(wrap);
 const bk=document.createElement('canvas'),fr=document.createElement('canvas');
@@ -619,7 +622,7 @@ function bagMesh(R){
   return bagGeo={key,side};
 }
 const CUSTOM=[];
-function szOf(p){return(p.k===10?CUSTOM[p.id].size:SZ(p.k))*(p.zoom||1)*(isBead(p.k)?1:.95)/bagBig()}
+function szOf(p){return(p.k===10?CUSTOM[p.id].size:SZ(p.k))*(p.zoom||1)*(isBead(p.k)?1:.95)*unitK()}
 function collide(R){
   if(stage<2)return;
   for(const p of items){let hit=false;const rad=szOf(p)*RAD*.95;
@@ -646,11 +649,11 @@ function drawParts(R){
     add(p.k===9?MESH[9][p.g]:MESH[p.k],mat(p.k,f,p.t),x,y,z,g,g,g,0,rx,ry,world,p.seed||0)};
   const r=RAD*R.w;
   for(const p of items){const x=(p.x-.5)*R.w,y=p.y*R.w-R.h/2,z=p.z*R.w,q=proj(x,y,z);p.sx=q[0];p.sy=q[1];item(p,x,y,z,r,p.rx,p.ry,true)}
-  if(stage>2){const t=$('st').value,col={m:3,c:hex($('sc').value),al:1},u0=R.w*.025,i=R.w*.042,x=-R.w/2+i,y=-R.h/2+i,w=R.w-i*2,h=R.h-i*2;
+  if(stage>2){const t=$('st').value,col={m:3,c:hex($('sc').value),al:1},U=unitW(R),u0=U*.025,i=U*.042,x=-R.w/2+i,y=-R.h/2+i,w=R.w-i*2,h=R.h-i*2;
     let sides;
     if(t==='gong'||isCurve()){
       // 공그르기는 가장 바깥 테두리 선 위에, 나머지는 안쪽에
-      const out=$('ed').value==='plain'?0:R.w*.017,line=t==='gong'?edgePts({x:-R.w/2-out,y:-R.h/2-out,w:R.w+out*2,h:R.h+out*2},'plain')
+      const out=$('ed').value==='plain'?0:U*.017,line=t==='gong'?edgePts({x:-R.w/2-out,y:-R.h/2-out,w:R.w+out*2,h:R.h+out*2},'plain')
         :resample(outlineOf(bagKind).map(([u,v])=>[u*R.w-R.w/2,v*R.h-R.h/2]),240).map(p=>[p.x-p.nx*i,p.y-p.ny*i]),L=[0];
       for(let k=1;k<=line.length;k++){const a=line[k-1],b=line[k%line.length];L.push(L[k-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
       const per=L[line.length];
@@ -668,7 +671,7 @@ function drawParts(R){
         else if(t==='x'){seg(k,.09,-u0*.5,.91,u0*.5);seg(k,.09,u0*.5,.91,-u0*.5)}
         else{const[px,py,dir]=at_s(step*(k+.5),0);add(MESH[1],col,px,py,1,u0*1.05,u0*.62,u0*.5,dir,0,0,true)}}}}
   if(stage===1){const br=BW*.34;
-    for(const{k,f,x,y,j}of bowls(R)){const tiny=k===6||k===7||k===9,c=tiny?12:4,g=bagBig()*br*(k===9?.6:tiny?.7:.34)/(k===9?1:Math.max(1,SZ(k)));
+    for(const{k,f,x,y,j}of bowls(R)){const tiny=k===6||k===7||k===9,c=tiny?12:4,g=br/unitK()*(k===9?.6:tiny?.7:.34)/(k===9?1:Math.max(1,SZ(k)));
       for(let i=0;i<c;i++)item({k,t:i%3,g:i%6,seed:i*.17},x+Math.cos(i*2.4)*br*Math.sqrt(i/c)*.8,y-R.B*.04+Math.sin(i*2.4)*br*Math.sqrt(i/c)*.3,i*3+(y<H-R.B?R.w*.5:0),g,.3,k===9?i*.4-1:Math.sin(i)*.5,false,j===0?SHUF[(k*3+i)%SHUF.length]:f)}
     for(const a of act.values())if(a.scoop!=null)for(let i=0;i<3;i++)item({k:a.scoop,t:i%3,g:i,seed:i*.3},a.x+Math.cos(i*2.4)*i*9,a.y+Math.sin(i*2.4)*i*9,R.w*.6+i,r,.4,i,false,a.f)}
   for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);
@@ -689,7 +692,7 @@ function drawParts(R){
   gl.useProgram(pr);gl.enableVertexAttribArray(aT);gl.depthMask(true);
 }
 function edgePts(R,type,round){
-  if(isCurve()){const{x,y,w,h}=R,d=w*.034,pts=outlineOf(bagKind).map(([u,v])=>[x+u*w,y+v*h]),n=Math.max(12,Math.round(perim(pts)/(w*.085)))*6;
+  if(isCurve()){const{x,y,w,h}=R,U=unitW(bagR()),d=U*.034,pts=outlineOf(bagKind).map(([u,v])=>[x+u*w,y+v*h]),n=Math.max(12,Math.round(perim(pts)/(U*.085)))*6;
     return resample(pts,n).map((p,i)=>{const q=(i%6)/6,o=type==='pink'?d*(1-Math.abs(q*2-1)):type==='wave'?d*Math.sin(q*Math.PI):0;return[p.x+p.nx*o,p.y+p.ny*o]})}
   const{x,y,w,h}=R,C=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],N0=[[0,-1],[1,0],[0,1],[-1,0]],d=w*.034,out=[];
   for(let s=0;s<4;s++){const a=C[s],b=C[(s+1)%4],n=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/(w*.085))*6;
@@ -708,11 +711,11 @@ function overlay(now){
   for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const p=items[i],q=items[j],dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy);
     const gapR=(szOf(p)+szOf(q))*RAD*.75;if(l<gapR&&l){const k=(gapR-l)/l*.25;p.x-=dx*k;p.y-=dy*k;q.x+=dx*k;q.y+=dy*k}}
   const front=Math.cos(yaw)*Math.cos(pitch)>=0?1:-1;
-  const pts=edgePts(R,$('ed').value),band=new Path2D(),m=R.w*.08;poly(band,pts);
+  const pts=edgePts(R,$('ed').value),band=new Path2D(),m=unitW(R)*.08;poly(band,pts);
   b.fillStyle='rgba(255,255,255,.08)';b.fill(band);
   poly(band,edgePts({x:R.x+m,y:R.y+m,w:R.w-m*2,h:R.h-m*2},'plain',0));
   b.globalAlpha=.11;b.fillStyle='#fff';b.fill(band,'evenodd');b.globalAlpha=1;
-  {const inner=new Path2D();poly(inner,edgePts({x:R.x+m,y:R.y+m,w:R.w-m*2,h:R.h-m*2},'plain',0));b.strokeStyle='rgba(255,255,255,.035)';for(const k of[.09,.06,.035,.015]){b.lineWidth=R.w*k;b.stroke(inner)}}
+  {const inner=new Path2D();poly(inner,edgePts({x:R.x+m,y:R.y+m,w:R.w-m*2,h:R.h-m*2},'plain',0));b.strokeStyle='rgba(255,255,255,.035)';for(const k of[.09,.06,.035,.015]){b.lineWidth=unitW(R)*k;b.stroke(inner)}}
   const line=new Path2D();poly(line,pts);f.strokeStyle='rgba(120,160,175,.16)';f.lineWidth=1;f.stroke(line);
   collide(R);drawParts(R);
   if(saving){saving=false;save(R,d)}
