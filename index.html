@@ -53,6 +53,13 @@ h1,.cta,.slot b,#wax h1{font-family:var(--af);font-weight:400!important}
 .row{flex-wrap:nowrap;padding:4px 8px 10px;gap:10px}.row>button.cta{margin:0;font-size:1.2rem;padding:12px 14px;white-space:nowrap;min-width:0}
 .wheel:disabled{opacity:.35;cursor:default}.slot .wheel{flex:none;width:30px;height:30px;padding:0;border:3px solid #fff;border-radius:50%;background:conic-gradient(#ff5c5c,#ffd93d,#6bd66b,#4dd2ff,#6b7bff,#e06bff,#ff5c5c);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 #pick{position:fixed;inset:0;z-index:25;background:rgba(20,30,40,.35);display:flex;align-items:flex-end;justify-content:center}#pick>div{background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));width:min(100%,360px);display:flex;flex-direction:column;align-items:center;gap:10px}#pick canvas{flex:none;width:190px;height:190px;touch-action:none;cursor:pointer}#pick input{width:80%}
+/* PC처럼 넓은 화면: 가운데 게임창 + 여백 (body에 transform을 줘서 팝업·왁뿌 화면도 창 안에 표시) */
+@media (min-width:860px) and (min-height:560px){
+html{background:color-mix(in srgb,var(--bg) 80%,#4b6068)}
+body{width:min(640px,100% - 240px);height:calc(100% - 32px);margin:16px auto;transform:translateZ(0);overflow:hidden auto;border-radius:28px;box-shadow:0 10px 36px rgba(0,0,0,.22)}
+#wrap{min-height:180px}#wax{border-radius:28px}
+.slots{gap:4px}.bar{padding:6px}
+}
 </style>
 </head>
 <body>
